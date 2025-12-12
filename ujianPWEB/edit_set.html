@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Set - Workout Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Set Latihan</h1>
+        
+        <?php if (isset($error_message)): ?>
+            <p style="color: var(--delete-red); text-align: center;">❌ <?php echo $error_message; ?></p>
+        <?php endif; ?>
+
+        <div class="workout-card">
+            <h2>Latihan: <?php echo htmlspecialchars($data['exercise_name']); ?></h2>
+            <p style="color: var(--text-secondary);">ID Set: <?php echo $set_id; ?></p>
+
+            <form action="edit_set.php?id=<?php echo $set_id; ?>" method="POST">
+                
+                <label for="weight">Beban Baru (kg):</label>
+                <input type="number" name="weight" id="weight" step="0.5" min="0" value="<?php echo htmlspecialchars($data['weight']); ?>" required>
+
+                <label for="reps">Repetisi Baru:</label>
+                <input type="number" name="reps" id="reps" min="1" value="<?php echo htmlspecialchars($data['reps']); ?>" required>
+
+                <button type="submit" name="update_set" class="btn btn-primary">Simpan Perubahan</button>
+                <a href="index.php" class="btn" style="background-color: #555; color: white;">Batal</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

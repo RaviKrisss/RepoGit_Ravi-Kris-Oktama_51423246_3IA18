@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Tracker CRUD - Dark Aesthetic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Workout Tracker Dashboard</h1>
+        
+        <?php if (isset($_GET['status']) && $_GET['status'] == 'success'): ?>
+            <p style="color: var(--accent-neon); text-align: center;">Set latihan berhasil ditambahkan!</p>
+        <?php endif; ?>
+        <?php if (isset($error_message)): ?>
+            <p style="color: var(--delete-red); text-align: center;">❌ <?php echo $error_message; ?></p>
+        <?php endif; ?>
+        
+        
+        <div class="workout-card">
+            <h2>Tambah Set Latihan Baru</h2>
+            <form action="index.php" method="POST">
+                
+                <label for="exercise_id">Latihan:</label>
+                <select name="exercise_id" id="exercise_id" required>
+                    <?php 
+                    // Tampilkan daftar latihan dari database
+                    if (!empty($exercises)) {
+                        foreach ($exercises as $ex) {
+                            echo "<option value='{$ex['exercise_id']}'>{$ex['name']}</option>";
+                        }
+                    } else {
+                        echo "<option value='' disabled>-- Silahkan isi data Exercises di DB --</option>";
+                    }
+                    ?>
+                </select>
+
+                <label for="weight">Beban (kg):</label>
+                <input type="number" name="weight" id="weight" step="1" min="0" required>
+
+                <label for="reps">Repetisi:</label>
+                <input type="number" name="reps" id="reps" min="1" required>
+
+                <div class="volume-display-box">
+                    <label>Perkiraan Volume Set:</label>
+                    <p id="volume_set_display" class="volume-display-text">0 kg</p>
+                </div>
+                <button type="submit" name="submit_set" class="btn btn-primary">Catat Set</button>
+            </form>
+        </div>
+        <div class="workout-card" style="text-align: center; border: 2px solid var(--accent-neon); margin-bottom: 30px;">
+            <h2>Total Volume Hari Ini</h2>
+            <p style="font-size: 2.5em; font-weight: bold; color: var(--accent-neon);">
+                <?php echo number_format($total_volume_today, 0, ',', '.'); ?> kg
+            </p>
+        </div>
+
+        <div class="workout-card">
+            <h2>Riwayat Latihan Terakhir</h2>
+            
+            <?php if ($history_result && $history_result->num_rows > 0): ?>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Latihan</th>
+                            <th>Beban (kg)</th>
+                            <th>Reps</th>
+                            <th>Edit / Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php while($row = $history_result->fetch_assoc()): ?>
+                        <tr>
+                            <td><?php echo date('d M H:i', strtotime($row['session_date'])); ?></td>
+                            <td><?php echo htmlspecialchars($row['exercise_name']); ?></td>
+                            <td><?php echo htmlspecialchars($row['weight']); ?></td>
+                            <td><?php echo htmlspecialchars($row['reps']); ?></td>
+                            <td>
+                                <a href="edit_set.php?id=<?php echo $row['set_id']; ?>" class="btn btn-primary" style="padding: 5px 10px;">Edit</a>
+                                
+                                <a href="index.php?action=delete&id=<?php echo $row['set_id']; ?>" 
+                                   class="btn btn-delete" 
+                                   style="padding: 5px 10px;"
+                                   onclick="return confirm('Yakin ingin menghapus set ini?');">Hapus</a>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <p style="text-align: center;">Belum ada riwayat set latihan yang tercatat.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+    
+    <script src="main.js"></script> 
+</body>
+</html>

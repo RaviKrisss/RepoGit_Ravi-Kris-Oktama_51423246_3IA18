@@ -1,0 +1,140 @@
+:root {
+  --bg-dark: #12122b;
+  --card-dark: #1a1a38;
+  --accent-neon: #00ffc8;
+  --text-light: #e0e0f0;
+  --text-secondary: #9aa0a6;
+  --delete-red: #ff4d4d;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  color: var(--accent-neon);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* --- Container dan Kartu --- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.workout-card {
+  background-color: var(--card-dark);
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Form  --- */
+form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+
+form input[type='text'],
+form input[type='number'],
+form select,
+form input[type='date'] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #3a3a60;
+  background-color: #25254a;
+  color: var(--text-light);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* --- Tombol --- */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-primary {
+  background-color: var(--accent-neon);
+  color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+  background-color: #00e0a8;
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  background-color: var(--delete-red);
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #cc0000;
+}
+
+/* --- Tabel Riwayat --- */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px;
+  text-align: right;
+  border-bottom: 1px solid #2c2c54;
+}
+
+.history-table th {
+  background-color: #3a3a60;
+  color: var(--accent-neon);
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+.history-table tr:hover {
+  background-color: #25254a;
+}
+
+/* --- Perkiraan Volume Set --- */
+.volume-display-box {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #2a3048;
+  border-radius: 8px;
+  border: 1px solid var(--accent-neon);
+  text-align: center;
+}
+
+.volume-display-box label {
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  display: block;
+}
+
+.volume-display-text {
+  font-size: 2em;
+  font-weight: bold;
+  color: var(--accent-neon);
+  margin: 0;
+}
